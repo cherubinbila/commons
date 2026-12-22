@@ -17,7 +17,15 @@ version = findProperty("VERSION")?.toString() ?: System.getenv("VERSION") ?: "1.
 android {
     namespace = "org.fossify.commons"
 
-    compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
+    compileSdk {
+
+        version = release(libs.versions.app.build.compileSDKVersion.get().toInt()) {
+
+            minorApiLevel = libs.versions.app.build.compileSDKMinor.get().toInt()
+
+        }
+
+    }
 
     defaultConfig {
         minSdk = libs.versions.app.build.minimumSDK.get().toInt()
@@ -64,7 +72,7 @@ android {
                 "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
                 "-opt-in=androidx.compose.material.ExperimentalMaterialApi",
                 "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
-                "-Xcontext-receivers"
+                "-Xcontext-parameters"
             )
         )
     }
